@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#163D65">
+  <title>TechMaint | Υπηρεσίες Βιομηχανικής Συντήρησης</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoUqB" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button id="backButton" class="icon-button hidden" type="button" aria-label="Επιστροφή στην προηγούμενη οθόνη">←</button>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">⚙</span>
+        <div>
+          <strong>TechMaint</strong>
+          <small>Βιομηχανική συντήρηση</small>
+        </div>
+      </div>
+      <span class="demo-tag">Demo</span>
+    </header>
+
+    <main id="content">
+      <!-- Οθόνη 1: Αρχική -->
+      <section class="screen active" id="screen-home" aria-labelledby="home-title">
+        <div class="hero">
+          <p class="eyebrow">ΥΠΗΡΕΣΙΕΣ ΣΥΝΤΗΡΗΣΗΣ</p>
+          <h1 id="home-title">Τεχνική υποστήριξη, εύκολα και γρήγορα</h1>
+          <p>Βρείτε την υπηρεσία που χρειάζεστε και καταχωρίστε ένα αίτημα για τον εξοπλισμό σας.</p>
+          <button type="button" class="button button-primary" data-screen="request">+ Αίτημα υποστήριξης</button>
+        </div>
+        <h2>Τι θέλετε να κάνετε;</h2>
+        <div class="card-list">
+          <button type="button" class="nav-card" data-screen="services">
+            <span class="card-icon" aria-hidden="true">🔧</span>
+            <span class="card-copy"><strong>Υπηρεσίες συντήρησης</strong><small>Πρόληψη, επισκευές και διάγνωση</small></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="nav-card" data-screen="map">
+            <span class="card-icon" aria-hidden="true">📍</span>
+            <span class="card-copy"><strong>Σημεία εξυπηρέτησης</strong><small>Δείτε τον διαδραστικό χάρτη</small></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </button>
+        </div>
+        <p class="help-note">Η εφαρμογή είναι εκπαιδευτικό πρωτότυπο. Δεν διαβιβάζει πραγματικά αιτήματα.</p>
+      </section>
+
+      <!-- Οθόνη 2: Υπηρεσίες -->
+      <section class="screen" id="screen-services" aria-labelledby="services-title" hidden>
+        <p class="eyebrow">ΕΠΙΛΟΓΗ ΥΠΗΡΕΣΙΑΣ</p>
+        <h1 id="services-title">Υπηρεσίες συντήρησης</h1>
+        <p class="intro">Επιλέξτε την κατάλληλη υπηρεσία για τον εξοπλισμό σας.</p>
+        <div class="service-list">
+          <article class="service-card">
+            <span class="service-symbol" aria-hidden="true">🛠️</span>
+            <h2>Προληπτική συντήρηση</h2>
+            <p>Τακτικοί έλεγχοι, καθαρισμός και επιθεωρήσεις για την πρόληψη βλαβών.</p>
+            <button type="button" class="button button-outline" data-service="Προληπτική συντήρηση">Επιλογή υπηρεσίας <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="service-card">
+            <span class="service-symbol" aria-hidden="true">🔩</span>
+            <h2>Επισκευές εξοπλισμού</h2>
+            <p>Αντιμετώπιση βλαβών και αποκατάσταση λειτουργίας μηχανημάτων.</p>
+            <button type="button" class="button button-outline" data-service="Επισκευές">Επιλογή υπηρεσίας <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="service-card">
+            <span class="service-symbol" aria-hidden="true">🔎</span>
+            <h2>Τεχνική διάγνωση</h2>
+            <p>Έλεγχος συμπτωμάτων και εντοπισμός πιθανών αιτιών δυσλειτουργίας.</p>
+            <button type="button" class="button button-outline" data-service="Τεχνική διάγνωση">Επιλογή υπηρεσίας <span aria-hidden="true">→</span></button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Οθόνη 3: Φόρμα αιτήματος -->
+      <section class="screen" id="screen-request" aria-labelledby="request-title" hidden>
+        <div id="requestFormArea">
+          <p class="eyebrow">ΚΑΤΑΧΩΡΙΣΗ ΑΙΤΗΜΑΤΟΣ</p>
+          <h1 id="request-title">Αίτημα υποστήριξης</h1>
+          <p class="intro">Συμπληρώστε τα στοιχεία του εξοπλισμού και του προβλήματος.</p>
+          <form id="supportForm">
+            <div class="form-group">
+              <label for="service">Υπηρεσία <span aria-hidden="true">*</span></label>
+              <select id="service" name="service" required>
+                <option value="">Επιλέξτε υπηρεσία</option>
+                <option>Προληπτική συντήρηση</option>
+                <option>Επισκευές</option>
+                <option>Τεχνική διάγνωση</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="equipment">Τύπος εξοπλισμού <span aria-hidden="true">*</span></label>
+              <select id="equipment" name="equipment" required>
+                <option value="">Επιλέξτε εξοπλισμό</option>
+                <option>Ηλεκτροκινητήρας</option>
+                <option>Αντλία</option>
+                <option>Συμπιεστής</option>
+                <option>Γραμμή παραγωγής</option>
+                <option>Άλλος εξοπλισμός</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="issue">Περιγραφή προβλήματος <span aria-hidden="true">*</span></label>
+              <textarea id="issue" name="issue" rows="4" minlength="10" maxlength="600" required placeholder="Π.χ. Η αντλία κάνει ασυνήθιστο θόρυβο κατά την εκκίνηση."></textarea>
+              <small>Τουλάχιστον 10 χαρακτήρες.</small>
+            </div>
+            <div class="form-group">
+              <label for="priority">Προτεραιότητα <span aria-hidden="true">*</span></label>
+              <select id="priority" name="priority" required>
+                <option value="">Επιλέξτε προτεραιότητα</option>
+                <option value="Χαμηλή">Χαμηλή — δεν επηρεάζεται η παραγωγή</option>
+                <option value="Κανονική">Κανονική — μερική δυσλειτουργία</option>
+                <option value="Υψηλή">Υψηλή — διακοπή λειτουργίας</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fullName">Ονοματεπώνυμο <span aria-hidden="true">*</span></label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" minlength="3" required placeholder="Ονοματεπώνυμο επικοινωνίας">
+            </div>
+            <div class="form-group">
+              <label for="email">Email επικοινωνίας <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="example@email.gr">
+            </div>
+            <div class="form-group">
+              <label for="phone">Τηλέφωνο (προαιρετικό)</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="69xxxxxxxx">
+            </div>
+            <div class="form-group">
+              <label for="servicePoint">Σημείο εξυπηρέτησης (προαιρετικό)</label>
+              <input id="servicePoint" name="servicePoint" type="text" readonly placeholder="Επιλογή από τον χάρτη">
+              <button type="button" class="link-button" data-screen="map">Επιλογή σημείου στον χάρτη</button>
+            </div>
+            <p class="required-note">* Υποχρεωτικά πεδία</p>
+            <button type="submit" class="button button-primary full-width">Υποβολή αιτήματος</button>
+            <p class="help-note">Η υποβολή είναι δοκιμαστική. Τα δεδομένα δεν αποστέλλονται ή αποθηκεύονται.</p>
+          </form>
+        </div>
+        <div id="successPanel" class="success-panel hidden" role="status" aria-live="polite" tabindex="-1">
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <h1>Το αίτημα καταχωρίστηκε!</h1>
+          <p>Η δοκιμαστική υποβολή ολοκληρώθηκε με επιτυχία.</p>
+          <p class="help-note">Δεν έγινε πραγματική αποστολή σε τεχνική υπηρεσία.</p>
+          <button type="button" class="button button-primary full-width" id="newRequestButton">Νέο αίτημα</button>
+          <button type="button" class="button button-outline full-width" data-screen="home">Επιστροφή στην αρχική</button>
+        </div>
+      </section>
+
+      <!-- Οθόνη 4: Διαδραστικός χάρτης -->
+      <section class="screen" id="screen-map" aria-labelledby="map-title" hidden>
+        <p class="eyebrow">ΣΗΜΕΙΑ ΕΞΥΠΗΡΕΤΗΣΗΣ</p>
+        <h1 id="map-title">Διαδραστικός χάρτης</h1>
+        <p class="intro">Πατήστε ένα σημείο για να δείτε πληροφορίες και να υποβάλετε αίτημα.</p>
+        <div id="map" aria-label="Χάρτης με δύο ενδεικτικά σημεία εξυπηρέτησης"></div>
+        <div id="mapFallback" class="map-fallback hidden" role="status">Ο χάρτης χρειάζεται σύνδεση στο διαδίκτυο για να φορτώσει το Leaflet και τους χάρτες OpenStreetMap.</div>
+        <p class="help-note">Τα σημεία είναι ενδεικτικά για τις ανάγκες της εργασίας και δεν αποτελούν πραγματικές τεχνικές επιχειρήσεις.</p>
+        <div class="point-list">
+          <h2>Ενδεικτικά σημεία</h2>
+          <button type="button" class="point-button" data-point="athens">📍 Κέντρο εξυπηρέτησης Αθήνας <span>›</span></button>
+          <button type="button" class="point-button" data-point="piraeus">📍 Κέντρο εξυπηρέτησης Πειραιά <span>›</span></button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Κύρια πλοήγηση">
+      <button type="button" class="tab active" data-screen="home" aria-current="page"><span aria-hidden="true">⌂</span><small>Αρχική</small></button>
+      <button type="button" class="tab" data-screen="services"><span aria-hidden="true">🔧</span><small>Υπηρεσίες</small></button>
+      <button type="button" class="tab" data-screen="request"><span aria-hidden="true">✎</span><small>Αίτημα</small></button>
+      <button type="button" class="tab" data-screen="map"><span aria-hidden="true">⌖</span><small>Χάρτης</small></button>
+    </nav>
+  </div>
+</body>
+</html>
